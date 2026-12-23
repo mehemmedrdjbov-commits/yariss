@@ -2,12 +2,18 @@
 const http = require('http'), os = require('os'), crypto = require('crypto');
 const PORT = process.env.PORT || 3000;
 
-// SUALLAR: hazırda təsadüfi asan toplama. Öz suallarınız üçün bu funksiyanı dəyişin:
-// { s: 'Sual mətni', v: ['A','B','C','D'], d: 0 }   (d = düzgün variantın sırası, 0-dan)
+// SUALLAR: təsadüfi toplama, çıxma, vurma və bölmə
 function yeniSual() {
-  const a = 1 + Math.random() * 20 | 0, b = 1 + Math.random() * 20 | 0;
-  const v = [a + b, a + b + 1, a + b - 1, a + b + 2].sort(() => Math.random() - .5);
-  return { s: `${a} + ${b} = ?`, v, d: v.indexOf(a + b) };
+  const r = (min, max) => min + Math.floor(Math.random() * (max - min + 1));
+  const emel = '+−×÷'[r(0, 3)];
+  let a, b, c;
+  if (emel === '+') { a = r(1, 20); b = r(1, 20); c = a + b; }
+  if (emel === '−') { a = r(2, 20); b = r(1, a); c = a - b; }       // cavab mənfi olmur
+  if (emel === '×') { a = r(2, 10); b = r(2, 10); c = a * b; }
+  if (emel === '÷') { b = r(2, 10); c = r(1, Math.floor(20 / b)); a = b * c; } // qalıqsız
+  const yanlis = [c + 1, c + 2, c + 3, c - 1, c - 2].filter(x => x >= 0).sort(() => Math.random() - .5);
+  const v = [c, ...yanlis.slice(0, 3)].sort(() => Math.random() - .5);
+  return { s: `${a} ${emel} ${b} = ?`, v, d: v.indexOf(c) };
 }
 
 const otaqlar = {};
