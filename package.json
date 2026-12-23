@@ -1,0 +1,1 @@
+{ "name": "yaris", "scripts": { "start": "node komanda-yarisi.js" } }
