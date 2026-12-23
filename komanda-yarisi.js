@@ -33,7 +33,7 @@ function yoxla(o) {
   if (o.f === 'sual' && (vaxt || (o.cavab[0] && o.cavab[1]))) { o.mesaj = 'Düz cavab verən olmadı. Düzgün cavab: ' + o.q.v[o.q.d]; faza(o, 'netice', 4); }
   else if (o.f === 'sec' && vaxt) { sayim(o);
   } else if (o.f === 'netice' && vaxt) {
-    if (!saylar(o, 0) || !saylar(o, 1)) { o.f = 'son'; o.mesaj = (saylar(o, 0) ? 'Firuzəyi' : 'Narıncı') + ' komanda qalib gəldi!'; }
+    if (!saylar(o, 0) || !saylar(o, 1)) { o.f = 'son'; o.mesaj = (saylar(o, 0) ? 'Göy' : 'Qırmızı') + ' komanda qalib gəldi!'; }
     else sualVer(o);
   }
 }
@@ -66,7 +66,7 @@ function emel(m) {
   // Komandadan birinci gələn cavab komandanın cavabı sayılır
   if (m.act === 'cavab' && men && !men.atildi && o.f === 'sual' && m.n === o.n && !o.cavab[men.t] && [0, 1, 2, 3].includes(m.v)) {
     o.cavab[men.t] = { id: m.id, v: m.v };
-    if (m.v === o.q.d) { o.qalibT = men.t; o.mesaj = `${men.t ? 'Narıncı' : 'Firuzəyi'} komanda birinci düz cavab verdi! Komanda səs verir…`; faza(o, 'sec', 15); }
+    if (m.v === o.q.d) { o.qalibT = men.t; o.mesaj = `${men.t ? 'Qırmızı' : 'Göy'} komanda birinci düz cavab verdi! Komanda səs verir…`; faza(o, 'sec', 15); }
     else yoxla(o);
   }
   const secen = !!men && o.f === 'sec' && men.t === o.qalibT && !men.atildi;
@@ -99,7 +99,7 @@ main{max-width:720px;margin:auto;padding:22px}
 h1{font-size:2.2rem}
 input,button{font:inherit;font-weight:700;padding:14px 22px;border:2px solid #1f2933;border-radius:40px;margin:6px;cursor:pointer;background:#fff;color:#1f2933;box-shadow:0 4px 0 #1f2933}
 input{width:220px;text-align:center;box-shadow:none}
-.k{display:flex;gap:12px;margin-top:18px}.k>div{flex:1;border-radius:22px;padding:8px;background:#ccfbf1;border:3px solid #0f766e}.k>div+div{background:#ffedd5;border-color:#c2410c}
+.k{display:flex;gap:12px;margin-top:18px}.k>div{flex:1;border-radius:22px;padding:8px;background:#dbeafe;border:3px solid #1d4ed8}.k>div+div{background:#fee2e2;border-color:#b91c1c}
 .v{display:flex;flex-direction:column;gap:6px;counter-reset:h}
 .v button{text-align:left;font-size:1.5rem}
 .v button::before{counter-increment:h;content:counter(h,upper-alpha);display:inline-block;width:36px;line-height:36px;margin-right:16px;border-radius:50%;background:#1f2933;color:#fde68a;text-align:center;font-size:1rem}
@@ -115,9 +115,9 @@ async function gir(act){const b=act==='qosul'?{act,pin:pin.value.trim(),ad:ad.va
 async function gonder(b){cek(await api(b))}
 function cek(d){if(d.xeta)return giris(d.xeta);
  const siyahi=(t,sec)=>d.p.filter(x=>x.t===t).map(x=>sec&&!x.atildi?'<button class="'+(d.menimSes===x.kod?'sec':'')+'" data-k="'+x.kod+'">'+esc(x.ad)+' · '+(d.sesler[x.kod]||0)+' səs</button><br>':'<div class="'+(x.atildi?'atildi':'')+'">'+esc(x.ad)+'</div>').join('');
- const komandalar=sec=>'<div class="k">'+[0,1].map(t=>'<div><h3>'+(t?'Narıncı':'Firuzəyi')+' ('+d.p.filter(x=>x.t===t&&!x.atildi).length+')</h3>'+siyahi(t,sec&&d.men.t!==t)+'</div>').join('')+'</div>';
+ const komandalar=sec=>'<div class="k">'+[0,1].map(t=>'<div><h3>'+(t?'Qırmızı':'Göy')+' ('+d.p.filter(x=>x.t===t&&!x.atildi).length+')</h3>'+siyahi(t,sec&&d.men.t!==t)+'</div>').join('')+'</div>';
  let h='';
- if(d.f==='lobi')h=(d.host?'<h2>Oyun kodu</h2><div class="pin">'+S.pin+'</div><button data-a="basla">Oyunu başlat</button><p>Hər komandada ən azı 1 nəfər olmalıdır.</p>':'<h2>Komandanı seç</h2><button data-t="0" style="background:#99f6e4">Firuzəyi</button><button data-t="1" style="background:#fed7aa">Narıncı</button>')+komandalar();
+ if(d.f==='lobi')h=(d.host?'<h2>Oyun kodu</h2><div class="pin">'+S.pin+'</div><button data-a="basla">Oyunu başlat</button><p>Hər komandada ən azı 1 nəfər olmalıdır.</p>':'<h2>Komandanı seç</h2><button data-t="0" style="background:#93c5fd">Göy</button><button data-t="1" style="background:#fca5a5">Qırmızı</button>')+komandalar();
  else if(d.f==='son')h='<h1>🏆 '+esc(d.mesaj)+'</h1>'+komandalar()+(d.host?'<button data-a="basla">Yenidən oyna</button>':'');
  else{h='<p>Sual '+d.n+' · '+d.san+' san</p><h1>'+esc(d.sual.s)+'</h1>';
   if(d.f==='sual'){const bagli=d.host||d.men.atildi||d.komandaCavabi!==null;
