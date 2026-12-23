@@ -108,7 +108,7 @@ const SEHIFE = `<!doctype html><html lang="az"><meta charset="utf-8"><meta name=
 <style>
 body{margin:0;min-height:100vh;background:#fdf6ec;color:#1f2933;font:18px system-ui,sans-serif;text-align:center}
 h1{margin:12px 0}.bas{display:flex;align-items:center;justify-content:center;gap:14px}h1.bas{font-size:min(2.2rem,7vw);white-space:nowrap}.logo{height:1.8em;width:auto;flex:none}
-.men{display:inline-block;padding:4px 18px;border:2px solid #1f2933;border-radius:12px;background:#fff}
+.men{font-weight:300;font-size:.9em}
 main{max-width:720px;margin:auto;padding:22px}
 h1{font-size:2.2rem}
 input,button{font:inherit;font-weight:700;padding:14px 22px;border:2px solid #1f2933;border-radius:40px;margin:6px;cursor:pointer;background:#fff;color:#1f2933;box-shadow:0 4px 0 #1f2933}
@@ -129,7 +129,7 @@ async function gir(act){const b=act==='qosul'?{act,pin:pin.value.trim(),ad:ad.va
 async function gonder(b){const s=S,d=await api(b);if(S===s)cek(d)}
 function anaSehife(){api({act:'cix'}).catch(()=>{});giris()}
 function cek(d){if(d.xeta)return giris(d.xeta);
- const siyahi=(t,sec)=>d.p.filter(x=>x.t===t).map(x=>sec&&!x.atildi?'<button class="'+(d.menimSes===x.kod?'sec':'')+'" data-k="'+x.kod+'">'+esc(x.ad)+' · '+(d.sesler[x.kod]||0)+' səs</button><br>':'<div class="'+(x.atildi?'atildi':'')+'">'+(x.kod===d.menimKod?'<span class="men">'+esc(x.ad)+'</span>':esc(x.ad))+'</div>').join('');
+ const siyahi=(t,sec)=>d.p.filter(x=>x.t===t).map(x=>sec&&!x.atildi?'<button class="'+(d.menimSes===x.kod?'sec':'')+'" data-k="'+x.kod+'">'+esc(x.ad)+' · '+(d.sesler[x.kod]||0)+' səs</button><br>':'<div class="'+(x.atildi?'atildi':'')+'">'+(x.kod===d.menimKod?esc(x.ad)+' <span class="men">(Sən)</span>':esc(x.ad))+'</div>').join('');
  const komandalar=sec=>'<div class="k">'+[0,1].map(t=>'<div><h3>'+(t?'Qırmızı':'Göy')+' ('+d.p.filter(x=>x.t===t&&!x.atildi).length+')</h3>'+siyahi(t,sec&&d.men.t!==t)+'</div>').join('')+'</div>';
  let h='';
  if(d.f==='lobi')h=(d.host?'<h2>Oyun kodu</h2><div class="pin">'+S.pin+'</div><button data-a="basla">Oyunu başlat</button><p>Hər komandada ən azı 1 nəfər olmalıdır.</p>':'<h2>Komandanı seç</h2><button data-t="0" style="background:#93c5fd">Göy</button><button data-t="1" style="background:#fca5a5">Qırmızı</button>')+komandalar();
