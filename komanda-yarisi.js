@@ -75,7 +75,7 @@ function emel(m) {
   // Komandadan birinci gələn cavab komandanın cavabı sayılır
   if (m.act === 'cavab' && men && !men.atildi && o.f === 'sual' && m.n === o.n && !o.cavab[men.t] && [0, 1, 2, 3].includes(m.v)) {
     o.cavab[men.t] = { id: m.id, v: m.v };
-    if (m.v === o.q.d) { o.qalibT = men.t; o.mesaj = `${men.t ? 'Qırmızı' : 'Göy'} komanda birinci düz cavab verdi! Komanda səs verir…`; faza(o, 'sec', 15); }
+    if (m.v === o.q.d) { o.qalibT = men.t; o.mesaj = `${men.t ? 'Qırmızı' : 'Göy'} komandadan ${men.ad} birinci düzgün cavab verdi! Komanda səs verir…`; faza(o, 'sec', 15); }
     else yoxla(o);
   }
   const secen = !!men && o.f === 'sec' && men.t === o.qalibT && !men.atildi;
@@ -102,12 +102,12 @@ function emel(m) {
 }
 
 // K.Y loqosu
-const LOGO = '<svg class="logo" viewBox="82 297 652 386" role="img" aria-label="K.Y"><path fill="#1565ff" d="M82 371 L136 364 L242 341 L214 384 L248 577 L272 591 L236 597 L222 641 L200 611 L174 541 L132 537 L166 514 L138 404 Z M244 471 L338 367 L378 351 L476 301 L414 371 L426 377 L304 491 L254 519 Z M266 511 L326 469 L418 601 L458 627 L442 635 L464 681 L370 641 L358 617 Z M492 597 L542 583 L526 639 L474 653 Z"/><path fill="#e8192c" d="M486 367 L508 354 L576 341 L564 364 L618 447 L576 499 Z M734 297 L686 377 L702 379 L612 501 L574 479 L634 391 L676 341 Z M572 479 L630 467 L608 593 L630 607 L598 613 L552 683 L560 619 L538 607 L562 589 Z"/></svg>';
+const LOGO = '<svg class="logo" overflow="visible" viewBox="82 297 652 386" role="img" aria-label="K.Y"><path fill="#fff" stroke="#1f2933" stroke-width="22" stroke-linejoin="round" paint-order="stroke" d="M82 371 L136 364 L242 341 L214 384 L248 577 L272 591 L236 597 L222 641 L200 611 L174 541 L132 537 L166 514 L138 404 Z M244 471 L338 367 L378 351 L476 301 L414 371 L426 377 L304 491 L254 519 Z M266 511 L326 469 L418 601 L458 627 L442 635 L464 681 L370 641 L358 617 Z M492 597 L542 583 L526 639 L474 653 Z"/><path fill="#fff" stroke="#1f2933" stroke-width="22" stroke-linejoin="round" paint-order="stroke" d="M486 367 L508 354 L576 341 L564 364 L618 447 L576 499 Z M734 297 L686 377 L702 379 L612 501 L574 479 L634 391 L676 341 Z M572 479 L630 467 L608 593 L630 607 L598 613 L552 683 L560 619 L538 607 L562 589 Z"/></svg>';
 
 const SEHIFE = `<!doctype html><html lang="az"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Komanda Yarışı</title><link rel="icon" href="data:,">
 <style>
 body{margin:0;min-height:100vh;background:#fdf6ec;color:#1f2933;font:18px system-ui,sans-serif;text-align:center}
-h1{margin:12px 0}.bas{display:flex;align-items:center;justify-content:center;gap:14px}h1.bas{font-size:min(2.2rem,7vw);white-space:nowrap}.logo{height:1.8em;width:auto;flex:none}
+h1{margin:12px 0}.bas span{position:relative;display:inline-block}h1.bas{font-size:min(2.2rem,7vw);white-space:nowrap}.logo{position:absolute;right:100%;margin-right:10px;top:50%;transform:translateY(-50%);height:1.5em;width:auto}
 .men{font-weight:300;font-size:.9em}
 main{max-width:720px;margin:auto;padding:22px}
 h1{font-size:2.2rem}
@@ -124,7 +124,7 @@ input{width:220px;text-align:center;box-shadow:none}
 let S=JSON.parse(sessionStorage.getItem('s')||'null'),son='';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 async function api(b){const r=await fetch('/api',{method:'POST',body:JSON.stringify({...S,...b})});return r.json()}
-function giris(x){S=null;sessionStorage.clear();son='';m.innerHTML='<h1 class="bas">${LOGO}<span>Komanda Yarışı</span></h1><input id="pin" inputmode="numeric" placeholder="Oyun kodu"><br><input id="ad" maxlength="16" placeholder="Adın"><br><button onclick="gir(\\'qosul\\')">Daxil ol</button><p>'+esc(x||'')+'</p><button onclick="gir(\\'yarat\\')">Yeni oyun yarat (müəllim)</button>'}
+function giris(x){S=null;sessionStorage.clear();son='';m.innerHTML='<h1 class="bas"><span>${LOGO}Komanda Yarışı</span></h1><input id="pin" inputmode="numeric" placeholder="Oyun kodu"><br><input id="ad" maxlength="16" placeholder="Adın"><br><button onclick="gir(\\'qosul\\')">Daxil ol</button><p>'+esc(x||'')+'</p><button onclick="gir(\\'yarat\\')">Yeni oyun yarat (müəllim)</button>'}
 async function gir(act){const b=act==='qosul'?{act,pin:pin.value.trim(),ad:ad.value}:{act};const r=await api(b);if(r.xeta)return giris(r.xeta);S=r;sessionStorage.setItem('s',JSON.stringify(r));dovr()}
 async function gonder(b){const s=S,d=await api(b);if(S===s)cek(d)}
 function anaSehife(){api({act:'cix'}).catch(()=>{});giris()}
