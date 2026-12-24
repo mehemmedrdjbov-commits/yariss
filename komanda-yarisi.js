@@ -72,6 +72,8 @@ function emel(m) {
   }
   // Ana səhifəyə qayıdan oyunçu otaqdan silinir
   if (m.act === 'cix' && men && o.f === 'son') delete o.p[m.id];
+  // Müəllim lobidən geri qayıdanda otaq bağlanır
+  if (m.act === 'cix' && host && o.f === 'lobi') { delete otaqlar[m.pin]; return {}; }
   // Komandadan birinci gələn cavab komandanın cavabı sayılır
   if (m.act === 'cavab' && men && !men.atildi && o.f === 'sual' && m.n === o.n && !o.cavab[men.t] && [0, 1, 2, 3].includes(m.v)) {
     o.cavab[men.t] = { id: m.id, v: m.v };
@@ -132,7 +134,7 @@ function cek(d){if(d.xeta)return giris(d.xeta);
  const siyahi=(t,sec)=>d.p.filter(x=>x.t===t).map(x=>sec&&!x.atildi?'<button class="'+(d.menimSes===x.kod?'sec':'')+'" data-k="'+x.kod+'">'+esc(x.ad)+' · '+(d.sesler[x.kod]||0)+' səs</button><br>':'<div class="'+(x.atildi?'atildi':'')+'">'+(x.kod===d.menimKod?esc(x.ad)+' <span class="men">(Sən)</span>':esc(x.ad))+'</div>').join('');
  const komandalar=sec=>'<div class="k">'+[0,1].map(t=>'<div><h3>'+(t?'Qırmızı':'Göy')+' ('+d.p.filter(x=>x.t===t&&!x.atildi).length+')</h3>'+siyahi(t,sec&&d.men.t!==t)+'</div>').join('')+'</div>';
  let h='';
- if(d.f==='lobi')h=(d.host?'<h2>Oyun kodu</h2><div class="pin">'+S.pin+'</div><button data-a="basla">Oyunu başlat</button><p>Hər komandada ən azı 1 nəfər olmalıdır.</p>':'<h2>Komandanı seç</h2><button data-t="0" style="background:#93c5fd">Göy</button><button data-t="1" style="background:#fca5a5">Qırmızı</button>')+komandalar();
+ if(d.f==='lobi')h=(d.host?'<h2>Oyun kodu</h2><div class="pin">'+S.pin+'</div><button data-a="basla">Oyunu başlat</button><br><button onclick="anaSehife()">Geri qayıt</button><p>Hər komandada ən azı 1 nəfər olmalıdır.</p>':'<h2>Komandanı seç</h2><button data-t="0" style="background:#93c5fd">Göy</button><button data-t="1" style="background:#fca5a5">Qırmızı</button>')+komandalar();
  else if(d.f==='son')h='<h1>🏆 '+esc(d.mesaj)+'</h1>'+komandalar()+(d.host?'<button data-a="basla">Yenidən oyna</button><br>':'')+'<button onclick="anaSehife()">Ana səhifəyə qayıt</button>';
  else{h='<p>Sual '+d.n+' · '+d.san+' san</p><h1>'+esc(d.sual.s)+'</h1>';
   if(d.f==='sual'){const bagli=d.host||d.men.atildi||d.komandaCavabi!==null;
